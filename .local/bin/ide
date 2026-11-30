@@ -2,10 +2,13 @@
 # ide — open (or reattach to) a per-project tmux layout
 #
 #   ┌──────────────┬──────────┐
-#   │              │  claude  │
-#   │     nvim     ├──────────┤
-#   │              │  shell   │
+#   │              │          │
+#   │     nvim     │  claude  │
+#   │              │          │
 #   └──────────────┴──────────┘
+#
+# With `bottom_cmd` set (see below), the claude pane is split and the
+# command runs underneath it (e.g. a dev server).
 #
 # Usage:
 #   ide            # from anywhere inside a project
@@ -16,7 +19,7 @@
 # use it in repos you trust):
 #   editor_cmd="nvim"
 #   agent_cmd="claude"
-#   bottom_cmd="php artisan serve"   # empty = plain shell
+#   bottom_cmd="php artisan serve"   # empty = no bottom pane
 #   ide_ps1='\W \$ '                 # minimal prompt (bash only; empty = keep yours)
 set -euo pipefail
 
@@ -68,8 +71,6 @@ if ! tmux has-session -t "=$session" 2>/dev/null; then
 
   if [[ -n "$bottom_cmd" ]]; then
     tmux split-window -v -l 35% -t "$agent" -c "$root" "$(keep "$bottom_cmd")"
-  else
-    tmux split-window -v -l 35% -t "$agent" -c "$root" "$sh_cmd"
   fi
 
   tmux select-pane -t "$editor"
