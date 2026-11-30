@@ -1,0 +1,41 @@
+{
+  "model": "opusplan",
+  "statusLine": {
+    "type": "command",
+    "command": "'/home/rosa/.bun/bin/bun' --env-file /dev/null '/home/rosa/.claude/plugins/claude-hud/statusline.mjs'"
+  },
+  "enabledPlugins": {
+    "claude-hud@claude-hud": true,
+    "mattpocock-skills@claude-plugins-official": true,
+    "terminal-demo@rockberpro-labs": true,
+    "egm@egm": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-hud": {
+      "source": {
+        "source": "github",
+        "repo": "jarrodwatts/claude-hud"
+      }
+    },
+    "rockberpro-labs": {
+      "source": {
+        "source": "github",
+        "repo": "rockberpro-labs/terminal-demo"
+      }
+    },
+    "egm": {
+      "source": {
+        "source": "github",
+        "repo": "google/elephant-goldfish-model"
+      }
+    }
+  },
+  "modelSettings": {
+    "claude-opus-5-5": {
+      "effortLevel": "high"
+    }
+  },
+  "advisorModel": "opus",
+  "autoUpdatesChannel": "stable",
+  "theme": "dark"
+}

@@ -1,0 +1,21 @@
+# Ignore everything by default; whitelist user-authored config only
+/*
+
+!/.gitignore
+!/CLAUDE.md
+!/settings.json
+!/keybindings.json
+!/agents/
+!/commands/
+!/skills/
+!/output-styles/
+
+# Skills synced from elsewhere
+/skills/synced/
+/skills/.trash/
+/skills/graphify/
+
+# Secrets and machine-local state (explicit, in case the whitelist changes)
+.credentials.json
+settings.local.json
+*.bak.*
