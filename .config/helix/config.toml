@@ -1,0 +1,24 @@
+theme = "monokai_soda_tabs"
+
+[editor]
+bufferline = "always"
+end-of-line-diagnostics = "hint"
+
+[editor.inline-diagnostics]
+cursor-line = "warning"
+
+[keys.normal]
+# Yazi file explorer: pick file(s) and open them in Helix
+C-y = [
+  ':sh rm -f /tmp/helix-yazi-chooser',
+  ':insert-output yazi "%{buffer_name}" --chooser-file=/tmp/helix-yazi-chooser',
+  ':sh printf "\x1b[?1049h\x1b[?2004h" > /dev/tty',
+  ':open %sh{cat /tmp/helix-yazi-chooser}',
+  ':redraw',
+]
+
+[keys.normal.space]
+# Copy relative path
+Y = ":sh copy-relative-path '%{buffer_name}'"
+# Copy absolute path
+y = ":sh copy-absolute-path '%{buffer_name}'"

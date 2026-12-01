@@ -1,0 +1,63 @@
+[language-server.phpactor]
+# Liga short_open_tag só para o phpactor: sem ele, arquivos que abrem com "<?"
+# viram HTML para o parser (0 símbolos). Vai por PHP_INI_SCAN_DIR, não por
+# "php -d", porque processos filhos do phpactor não herdam -d. O ":" inicial
+# mantém o diretório de ini do sistema (extensões). sh só para expandir $HOME.
+command = "sh"
+args = ["-c", "PHP_INI_SCAN_DIR=\":$HOME/.config/helix/php-ini\" exec phpactor language-server"]
+
+# Sem "php.version" global: o phpactor descobre o alvo por projeto,
+# lendo o composer.json (config.platform.php, depois require.php) e,
+# se não achar, usa o PHP do sistema.
+# Para fixar num projeto: .phpactor.json na raiz com {"php.version": "7.4"}
+
+[[language]]
+name = "php"
+language-servers = ["phpactor"]
+
+# --- JS/TS + Vue -------------------------------------------------------------
+# Instalação: rode ~/.config/helix/setup-lsp.sh
+#
+# vtsls traz seu próprio TypeScript 5 (o typescript@7 global não tem tsserver).
+# O @vue/typescript-plugin roda dentro desse tsserver e dá a parte TS dos .vue;
+# o vue-language-server cuida de template/CSS.
+#
+# Sem "location" no plugin: o tsserver embutido do vtsls procura plugins
+# subindo até a pasta global do npm, onde o setup instala o plugin. Por isso
+# o config não tem caminho fixo e funciona em qualquer máquina/versão do node.
+# Isso exige usar o TS embutido (autoUseWorkspaceTsdk = false); com o TS do
+# projeto o plugin não seria encontrado.
+
+[language-server.vtsls]
+command = "vtsls"
+args = ["--stdio"]
+
+[language-server.vtsls.config]
+vtsls.autoUseWorkspaceTsdk = false
+vtsls.tsserver.globalPlugins = [
+  { name = "@vue/typescript-plugin", languages = ["vue"], configNamespace = "typescript" },
+]
+
+[language-server.vue-language-server]
+command = "vue-language-server"
+args = ["--stdio"]
+
+[[language]]
+name = "javascript"
+language-servers = ["vtsls"]
+
+[[language]]
+name = "typescript"
+language-servers = ["vtsls"]
+
+[[language]]
+name = "jsx"
+language-servers = ["vtsls"]
+
+[[language]]
+name = "tsx"
+language-servers = ["vtsls"]
+
+[[language]]
+name = "vue"
+language-servers = ["vtsls", "vue-language-server"]
