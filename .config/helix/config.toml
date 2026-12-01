@@ -7,6 +7,12 @@ end-of-line-diagnostics = "hint"
 [editor.inline-diagnostics]
 cursor-line = "warning"
 
+[editor.file-picker]
+hidden = false
+git-ignore = false
+git-global = false
+git-exclude = false
+
 [keys.normal]
 # Yazi file explorer: pick file(s) and open them in Helix
 C-y = [
