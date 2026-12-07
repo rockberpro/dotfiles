@@ -1,99 +1,107 @@
-# Wireframe theme: stock yazi layout and keybindings, no colors.
-# Only bold / italic / underline / reversed; everything else is the terminal default.
-# Derived from yazi-config/preset/theme-dark.toml (v26.9.1).
+# Monokai Soda (same palette as Helix's monokai_soda), Helix-explorer look.
+# Layout and keybindings are stock yazi. Derived from preset theme-dark.toml (v26.9.1).
+#
+# palette: background #191919  white #cfcfc2  darkgray #444444  black #222222
+#          gray #75715e  yellow #E6DB74  orange #fd971f  pink #f92a72
+#          purple #AE81FF  green #a6e22e  blue #66d9ef
+
+[app]
+overall = { fg = "#cfcfc2", bg = "#191919" }
 
 [mgr]
-cwd = {}
-find_keyword = { bold = true, italic = true, underline = true }
-find_position = { bold = true, italic = true }
-symlink_target = { italic = true }
-marker_copied = { reversed = true }
-marker_cut = { reversed = true, italic = true }
-marker_marked = { reversed = true }
-marker_selected = { reversed = true, bold = true }
-count_copied = { reversed = true }
-count_cut = { reversed = true, italic = true }
-count_selected = { reversed = true, bold = true }
-border_symbol = " "
-border_style = {}
+cwd = { fg = "#cfcfc2" }
+find_keyword = { fg = "#E6DB74", bold = true, underline = true }
+find_position = { fg = "#AE81FF", bold = true }
+symlink_target = { fg = "#75715e", italic = true }
+marker_copied = { fg = "#a6e22e", bg = "#a6e22e" }
+marker_cut = { fg = "#f92a72", bg = "#f92a72" }
+marker_marked = { fg = "#AE81FF", bg = "#AE81FF" }
+marker_selected = { fg = "#E6DB74", bg = "#E6DB74" }
+marker_symbol = "│"
+count_copied = { fg = "#222222", bg = "#a6e22e" }
+count_cut = { fg = "#222222", bg = "#f92a72" }
+count_selected = { fg = "#222222", bg = "#E6DB74" }
+border_symbol = "│"
+border_style = { fg = "#cfcfc2" }
 
 [tabs]
-active = { reversed = true, bold = true }
-inactive = {}
+active = { fg = "#222222", bg = "#fd971f", bold = true }
+inactive = { fg = "#cfcfc2", bg = "#444444" }
 sep_inner = { open = "", close = "" }
 sep_outer = { open = "", close = "" }
 
 [mode]
-normal_main = { bold = true }
-normal_alt = {}
-select_main = { bold = true }
-select_alt = {}
-unset_main = { bold = true }
-unset_alt = {}
+normal_main = { fg = "#cfcfc2", bg = "#444444" }
+normal_alt = { fg = "#cfcfc2", bg = "#444444" }
+select_main = { fg = "#cfcfc2", bg = "#AE81FF" }
+select_alt = { fg = "#cfcfc2", bg = "#444444" }
+unset_main = { fg = "#cfcfc2", bg = "#AE81FF" }
+unset_alt = { fg = "#cfcfc2", bg = "#444444" }
 
 [indicator]
-parent = { reversed = true }
-current = { reversed = true }
-preview = { underline = true }
+parent = { fg = "#E6DB74", bold = true }
+current = { fg = "#E6DB74", bold = true }
+preview = { fg = "#E6DB74", bold = true }
 padding = { open = "", close = "" }
 
 [status]
+overall = { fg = "#cfcfc2", bg = "#444444" }
 sep_left = { open = "", close = "" }
 sep_right = { open = "", close = "" }
-perm_sep = {}
-perm_type = {}
-perm_read = {}
-perm_write = {}
-perm_exec = {}
-progress_label = { bold = true }
-progress_normal = { reversed = true }
-progress_error = { reversed = true, bold = true }
+perm_sep = { fg = "#cfcfc2" }
+perm_type = { fg = "#cfcfc2" }
+perm_read = { fg = "#cfcfc2" }
+perm_write = { fg = "#cfcfc2" }
+perm_exec = { fg = "#cfcfc2" }
+progress_label = { fg = "#cfcfc2", bold = true }
+progress_normal = { fg = "#a6e22e", bg = "#444444" }
+progress_error = { fg = "#f92a72", bg = "#444444" }
 
 [which]
-border = {}
-cand = { bold = true }
-rest = {}
-desc = {}
-separator_style = {}
+border = { fg = "#cfcfc2" }
+cand = { fg = "#E6DB74" }
+rest = { fg = "#75715e" }
+desc = { fg = "#cfcfc2" }
+separator_style = { fg = "#75715e" }
 
 [confirm]
-border = {}
-title = { bold = true }
+border = { fg = "#cfcfc2" }
+title = { fg = "#cfcfc2", bold = true }
 
 [spot]
-border = {}
-title = { bold = true }
-tbl_col = { bold = true }
-tbl_cell = { reversed = true }
+border = { fg = "#cfcfc2" }
+title = { fg = "#cfcfc2", bold = true }
+tbl_col = { fg = "#cfcfc2", bold = true }
+tbl_cell = { fg = "#E6DB74", reversed = true }
 
 [notify]
-title_info = { bold = true }
-title_warn = { bold = true }
-title_error = { bold = true, reversed = true }
+title_info = { fg = "#cfcfc2", bold = true }
+title_warn = { fg = "#fd971f", bold = true }
+title_error = { fg = "#f92a72", bold = true }
 
 [pick]
-border = {}
-active = { reversed = true }
+border = { fg = "#cfcfc2" }
+active = { fg = "#E6DB74", bold = true }
 
 [input]
-border = {}
+border = { fg = "#cfcfc2" }
 
 [cmp]
-border = {}
+border = { fg = "#cfcfc2" }
 
 [tasks]
-border = {}
-hovered = { reversed = true }
+border = { fg = "#cfcfc2" }
+hovered = { fg = "#E6DB74", bold = true }
 
 [help]
-border = {}
-chord = { bold = true }
+border = { fg = "#cfcfc2" }
+chord = { fg = "#E6DB74" }
 
 [filetype]
 rules = [
-	{ url = "*", is = "orphan", reversed = true },
-	{ url = "*", is = "dummy", reversed = true },
-	{ url = "*/", is = "dummy", reversed = true },
+	{ url = "*", is = "orphan", fg = "#f92a72" },
+	{ url = "*", is = "dummy", fg = "#f92a72" },
+	{ url = "*/", is = "dummy", fg = "#f92a72" },
 ]
 
 [icon]
