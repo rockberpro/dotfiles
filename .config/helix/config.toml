@@ -22,9 +22,3 @@ C-y = [
   ':open %sh{cat /tmp/helix-yazi-chooser}',
   ':redraw',
 ]
-
-[keys.normal.space]
-# Copy relative path
-Y = ":sh copy-relative-path '%{buffer_name}'"
-# Copy absolute path
-y = ":sh copy-absolute-path '%{buffer_name}'"
