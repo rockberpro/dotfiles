@@ -1,0 +1,104 @@
+# Wireframe theme: stock yazi layout and keybindings, no colors.
+# Only bold / italic / underline / reversed; everything else is the terminal default.
+# Derived from yazi-config/preset/theme-dark.toml (v26.9.1).
+
+[mgr]
+cwd = {}
+find_keyword = { bold = true, italic = true, underline = true }
+find_position = { bold = true, italic = true }
+symlink_target = { italic = true }
+marker_copied = { reversed = true }
+marker_cut = { reversed = true, italic = true }
+marker_marked = { reversed = true }
+marker_selected = { reversed = true, bold = true }
+count_copied = { reversed = true }
+count_cut = { reversed = true, italic = true }
+count_selected = { reversed = true, bold = true }
+border_symbol = " "
+border_style = {}
+
+[tabs]
+active = { reversed = true, bold = true }
+inactive = {}
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+[mode]
+normal_main = { bold = true }
+normal_alt = {}
+select_main = { bold = true }
+select_alt = {}
+unset_main = { bold = true }
+unset_alt = {}
+
+[indicator]
+parent = { reversed = true }
+current = { reversed = true }
+preview = { underline = true }
+padding = { open = "", close = "" }
+
+[status]
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+perm_sep = {}
+perm_type = {}
+perm_read = {}
+perm_write = {}
+perm_exec = {}
+progress_label = { bold = true }
+progress_normal = { reversed = true }
+progress_error = { reversed = true, bold = true }
+
+[which]
+border = {}
+cand = { bold = true }
+rest = {}
+desc = {}
+separator_style = {}
+
+[confirm]
+border = {}
+title = { bold = true }
+
+[spot]
+border = {}
+title = { bold = true }
+tbl_col = { bold = true }
+tbl_cell = { reversed = true }
+
+[notify]
+title_info = { bold = true }
+title_warn = { bold = true }
+title_error = { bold = true, reversed = true }
+
+[pick]
+border = {}
+active = { reversed = true }
+
+[input]
+border = {}
+
+[cmp]
+border = {}
+
+[tasks]
+border = {}
+hovered = { reversed = true }
+
+[help]
+border = {}
+chord = { bold = true }
+
+[filetype]
+rules = [
+	{ url = "*", is = "orphan", reversed = true },
+	{ url = "*", is = "dummy", reversed = true },
+	{ url = "*/", is = "dummy", reversed = true },
+]
+
+[icon]
+globs = []
+dirs = []
+files = []
+exts = []
+conds = []
