@@ -1,0 +1,23 @@
+# Allowlist: ignore everything, then un-ignore what is yours.
+# Shipped layouts/mods/themes are rewritten by Herdr on every start,
+# and the rest is app state, so only personal files are tracked.
+/*
+
+!/.gitignore
+!/keys.json
+!/settings.json
+!/programs.json
+!/AGENTS.local.md
+
+# Your own layouts, mods, themes, fonts and backgrounds: add them here, e.g.
+#   !/layouts/
+#   /layouts/*
+#   !/layouts/my-layout.json
+#   !/mods/
+#   /mods/*
+#   !/mods/my-mod/
+#   !/themes/
+#   /themes/*
+#   !/themes/my-theme.json
+#   !/fonts/
+#   !/backgrounds/
