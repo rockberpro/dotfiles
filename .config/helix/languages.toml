@@ -11,9 +11,43 @@ args = ["-c", "PHP_INI_SCAN_DIR=\":$HOME/.config/helix/php-ini\" exec phpactor l
 # se não achar, usa o PHP do sistema.
 # Para fixar num projeto: .phpactor.json na raiz com {"php.version": "7.4"}
 
+# --- Debug (DAP) -------------------------------------------------------------
+# Adaptadores instalados por ~/.config/helix/setup-lsp.sh (wrappers em ~/.local/bin).
+# Um [language.debugger] aqui substitui o bloco embutido do Helix por inteiro,
+# por isso cada bloco é completo (transport, command, templates).
+# Teclas (Space G, menu fixo): l launch, b breakpoint, c continue, n next,
+# i/o step in/out, v variáveis, t terminate.
+# Args de template só aceitam string, lista de strings e bool (sem tabelas).
+#
+# PHP: o Xdebug roda em container. No php.ini do container:
+#   xdebug.mode=debug
+#   xdebug.client_host=host.docker.internal
+#   xdebug.client_port=9003
+#   xdebug.start_with_request=trigger   (ou yes)
+# No Linux, adicione ao serviço: extra_hosts: ["host.docker.internal:host-gateway"]
+
 [[language]]
 name = "php"
 language-servers = ["phpactor"]
+
+[language.debugger]
+name = "php-debug"
+transport = "stdio"
+command = "php-debug-adapter"
+
+[[language.debugger.templates]]
+name = "listen (container)"
+request = "launch"
+completion = [
+  { name = "container root", default = "/var/www/html" },
+  { name = "local root", completion = "directory", default = "." },
+]
+args = { port = "9003", hostname = "0.0.0.0", serverSourceRoot = "{0}", localSourceRoot = "{1}" }
+
+[[language.debugger.templates]]
+name = "listen (local)"
+request = "launch"
+args = { port = "9003" }
 
 # --- JS/TS + Vue -------------------------------------------------------------
 # Instalação: rode ~/.config/helix/setup-lsp.sh
@@ -42,22 +76,144 @@ vtsls.tsserver.globalPlugins = [
 command = "vue-language-server"
 args = ["--stdio"]
 
+# Debug de JS/TS: vscode-js-debug via tcp (necessário para sessões filhas).
+# "absolute_paths" (com underscore) é a chave que o Helix lê em quirks.
+
 [[language]]
 name = "javascript"
 language-servers = ["vtsls"]
+
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+command = "js-debug-dap"
+port-arg = "{} 127.0.0.1"
+quirks = { absolute_paths = true }
+
+[[language.debugger.templates]]
+name = "launch file"
+request = "launch"
+completion = [{ name = "main", completion = "filename", default = "index.js" }]
+args = { type = "pwa-node", program = "{0}", skipFiles = ["<node_internals>/**"] }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = [{ name = "port", default = "9229" }]
+args = { type = "pwa-node", port = "{0}", skipFiles = ["<node_internals>/**"] }
+
+[[language.debugger.templates]]
+name = "attach (container)"
+request = "attach"
+completion = [
+  { name = "address", default = "localhost" },
+  { name = "port", default = "9229" },
+  { name = "remote root", default = "/app" },
+  { name = "local root", completion = "directory", default = "." },
+]
+args = { type = "pwa-node", address = "{0}", port = "{1}", remoteRoot = "{2}", localRoot = "{3}", skipFiles = ["<node_internals>/**"] }
 
 [[language]]
 name = "typescript"
 language-servers = ["vtsls"]
 
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+command = "js-debug-dap"
+port-arg = "{} 127.0.0.1"
+quirks = { absolute_paths = true }
+
+[[language.debugger.templates]]
+name = "launch file"
+request = "launch"
+completion = [{ name = "main", completion = "filename", default = "index.ts" }]
+args = { type = "pwa-node", program = "{0}", skipFiles = ["<node_internals>/**"] }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = [{ name = "port", default = "9229" }]
+args = { type = "pwa-node", port = "{0}", skipFiles = ["<node_internals>/**"] }
+
+[[language.debugger.templates]]
+name = "attach (container)"
+request = "attach"
+completion = [
+  { name = "address", default = "localhost" },
+  { name = "port", default = "9229" },
+  { name = "remote root", default = "/app" },
+  { name = "local root", completion = "directory", default = "." },
+]
+args = { type = "pwa-node", address = "{0}", port = "{1}", remoteRoot = "{2}", localRoot = "{3}", skipFiles = ["<node_internals>/**"] }
+
 [[language]]
 name = "jsx"
 language-servers = ["vtsls"]
+
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+command = "js-debug-dap"
+port-arg = "{} 127.0.0.1"
+quirks = { absolute_paths = true }
+
+[[language.debugger.templates]]
+name = "launch file"
+request = "launch"
+completion = [{ name = "main", completion = "filename", default = "index.js" }]
+args = { type = "pwa-node", program = "{0}", skipFiles = ["<node_internals>/**"] }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = [{ name = "port", default = "9229" }]
+args = { type = "pwa-node", port = "{0}", skipFiles = ["<node_internals>/**"] }
 
 [[language]]
 name = "tsx"
 language-servers = ["vtsls"]
 
+[language.debugger]
+name = "js-debug-dap"
+transport = "tcp"
+command = "js-debug-dap"
+port-arg = "{} 127.0.0.1"
+quirks = { absolute_paths = true }
+
+[[language.debugger.templates]]
+name = "launch file"
+request = "launch"
+completion = [{ name = "main", completion = "filename", default = "index.ts" }]
+args = { type = "pwa-node", program = "{0}", skipFiles = ["<node_internals>/**"] }
+
+[[language.debugger.templates]]
+name = "attach"
+request = "attach"
+completion = [{ name = "port", default = "9229" }]
+args = { type = "pwa-node", port = "{0}", skipFiles = ["<node_internals>/**"] }
+
 [[language]]
 name = "vue"
 language-servers = ["vtsls", "vue-language-server"]
+
+# --- Python ------------------------------------------------------------------
+# "python" aponta o interpretador do projeto (ex.: .venv/bin/python). Sem ele o
+# debugpy rodaria o código com o venv isolado do adaptador e os imports falhariam.
+
+[[language]]
+name = "python"
+
+[language.debugger]
+name = "debugpy"
+transport = "stdio"
+command = "debugpy-adapter"
+
+[[language.debugger.templates]]
+name = "launch file"
+request = "launch"
+completion = [
+  { name = "file", completion = "filename" },
+  { name = "python", default = "python3" },
+]
+args = { program = "{0}", python = "{1}", console = "internalConsole" }
