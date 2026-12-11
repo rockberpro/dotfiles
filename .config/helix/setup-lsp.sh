@@ -43,6 +43,17 @@ if ! command -v phpactor >/dev/null; then
   warn "phpactor não encontrado (LSP de PHP); instale à parte."
 fi
 
+# Testa executando, não com command -v: o rustup cria um proxy rust-analyzer
+# em ~/.cargo/bin que existe mesmo sem o componente instalado.
+echo "==> LSP: rust-analyzer (Rust)"
+if ! rust-analyzer --version >/dev/null 2>&1; then
+  if command -v rustup >/dev/null; then
+    rustup component add rust-analyzer || warn "falha ao instalar rust-analyzer via rustup."
+  else
+    warn "rust-analyzer não encontrado: instale o rustup e rode 'rustup component add rust-analyzer'."
+  fi
+fi
+
 # O node usado pelos wrappers é resolvido no momento da execução (PATH).
 echo "==> DAP: php-debug (PHP)"
 tmp=$(mktemp -d)
@@ -82,15 +93,23 @@ if ! command -v lldb-dap >/dev/null; then
   fi
 fi
 
-echo "==> DAP: dlv (Go)"
+echo "==> LSP + DAP: gopls, dlv (Go)"
 if command -v go >/dev/null; then
-  go install github.com/go-delve/delve/cmd/dlv@latest
+  go install golang.org/x/tools/gopls@latest || warn "falha ao instalar gopls."
+  go install github.com/go-delve/delve/cmd/dlv@latest || warn "falha ao instalar dlv."
+  case ":$PATH:" in
+    *":$(go env GOPATH)/bin:"*) ;;
+    *) warn "adicione $(go env GOPATH)/bin ao PATH (gopls, dlv)." ;;
+  esac
 else
-  warn "go não encontrado: dlv não instalado."
+  warn "go não encontrado: gopls e dlv não instalados."
 fi
 
+echo "==> LSP: clangd (C/C++)"
+command -v clangd >/dev/null || warn "clangd não encontrado: sudo apt install clangd"
+
 if command -v hx >/dev/null; then
-  for lang in typescript vue php javascript python rust go; do
+  for lang in typescript vue php javascript python rust go c; do
     echo "==> hx --health $lang"
     hx --health "$lang" | sed -n '1,4p'
   done
