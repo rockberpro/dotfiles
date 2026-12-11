@@ -39,6 +39,18 @@ fi
 echo "==> JS/TS + Vue"
 npm install -g @vtsls/language-server @vue/language-server @vue/typescript-plugin
 
+# O bash-language-server usa o shellcheck para os diagnósticos, se existir.
+echo "==> LSP: bash-language-server (Bash)"
+npm install -g bash-language-server
+command -v shellcheck >/dev/null || warn "shellcheck não encontrado (diagnósticos de bash): sudo apt install shellcheck"
+
+echo "==> LSP: marksman (Markdown)"
+if ! command -v marksman >/dev/null; then
+  if github_asset artempyanykh/marksman 'marksman-linux-x64$' "$BIN_DIR/marksman"; then
+    chmod +x "$BIN_DIR/marksman"
+  fi
+fi
+
 if ! command -v phpactor >/dev/null; then
   warn "phpactor não encontrado (LSP de PHP); instale à parte."
 fi
@@ -109,7 +121,7 @@ echo "==> LSP: clangd (C/C++)"
 command -v clangd >/dev/null || warn "clangd não encontrado: sudo apt install clangd"
 
 if command -v hx >/dev/null; then
-  for lang in typescript vue php javascript python rust go c; do
+  for lang in typescript vue php javascript python rust go c bash markdown; do
     echo "==> hx --health $lang"
     hx --health "$lang" | sed -n '1,4p'
   done
